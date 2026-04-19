@@ -12,6 +12,8 @@
 <ul>
 <li><strong>Ship's papers</strong> — OS, CPU, RAM, GPU, driver versions</li>
 <li><strong>Seaworthy check</strong> — does your rig meet Windrose's minimum and recommended specs?</li>
+<li><strong>Port authority</strong> — auto-detects your ISP and, if it's on the known-culprit list (Spectrum, Xfinity, Cox, BT, Ziggo, etc.), tells you the exact router security feature to toggle off</li>
+<li><strong>Fleet check</strong> — probes Windrose's backend services and diagnoses ISP blocking vs DNS spoofing vs IPv6 prioritization vs genuine outage</li>
 <li><strong>Soundings</strong> — network adapters, local IP, public IP, DNS</li>
 <li><strong>Hold inventory</strong> — auto-finds your Windrose install, salvages config files and logs</li>
 <li><strong>Watch posts</strong> — firewall profile, Steam/Windrose rules</li>
@@ -70,6 +72,8 @@ The Chest runs a series of diagnostic checks on your PC and produces a clean rep
 
 - **Ship's papers** — OS, CPU, RAM, GPU, driver versions
 - **Seaworthy check** — does your rig meet Windrose's minimum and recommended specs?
+- **Port authority** — auto-detects your ISP and, if it's on the known-culprit list (Spectrum, Xfinity, Cox, BT, Ziggo, etc.), tells you the exact router security feature to toggle off
+- **Fleet check** — probes Windrose's backend services and diagnoses ISP blocking vs DNS spoofing vs IPv6 prioritization vs genuine outage
 - **Soundings** — network adapters, local IP, public IP, DNS
 - **Hold inventory** — auto-finds your Windrose install, salvages config files and logs
 - **Watch posts** — firewall profile, Steam/Windrose rules
