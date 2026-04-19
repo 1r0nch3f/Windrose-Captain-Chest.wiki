@@ -2,6 +2,57 @@
 
 Common problems, from most to least frequent.
 
+## Game shows "Connection Services: N/A" for EU & NA / SEA / CIS
+
+**What it looks like:** in-game, the Connection Services screen shows N/A for some or all regions. You can't connect to any multiplayer.
+
+**What's happening:** either (a) your ISP is blocking Windrose's backend services, (b) your DNS is misconfigured or being spoofed, (c) your system is prioritizing IPv6 which Windrose doesn't support, or (d) Windrose's backend is genuinely down on the dev side.
+
+**What to do:** run the Chest (any mode). The **Fleet check** section tells you which of these it is and includes the specific fix inline. Common outcomes:
+
+### ISP blocking
+
+The Chest detected that Google's DNS can resolve the Windrose endpoints but your system DNS can't. Your ISP or router is filtering these domains. The devs have publicly acknowledged this is happening on some EU/NA ISPs.
+
+**Fix 1 — switch DNS to Google or Cloudflare.** In Settings → Network & Internet → your active connection → Properties → Edit DNS server assignment:
+- Manual / IPv4 on
+- Preferred: `8.8.8.8`  Alternate: `8.8.4.4` (Google)
+- Or: `1.1.1.1` / `1.0.0.1` (Cloudflare)
+
+Then run `ipconfig /flushdns` in PowerShell.
+
+**Fix 2 — try a VPN.** If it works with a VPN on, ISP block is confirmed.
+
+**Fix 3 — contact your ISP.** Ask them to whitelist:
+- Domain: `*.windrose.support` (all subdomains)
+- Port: `3478`
+- Protocols: UDP and TCP
+- Say it's STUN/TURN for a legitimate game application
+
+Known affected ISPs include Ziggo (Netherlands) and various others in EU/NA. NextDNS with default filtering also blocks these domains.
+
+### DNS spoofing
+
+Your DNS is returning 127.0.0.1 or a null address for Windrose domains — typically caused by VPN, parental controls, or custom DNS providers.
+
+**Fix:** disconnect the VPN / disable parental controls / switch DNS as above.
+
+### IPv6-only result
+
+Your system prefers IPv6 but Windrose is IPv4-only. The Chest's report includes the exact registry command to keep IPv6 enabled but prioritize IPv4:
+
+```
+reg add "HKLM\SYSTEM\CurrentControlSet\Services\Tcpip6\Parameters" /v DisabledComponents /t REG_DWORD /d 32 /f
+```
+
+(Run in an elevated Command Prompt, then reboot.)
+
+### All services down / partial outage
+
+Not your fault. Check the official Windrose Discord's status channel or [[playwindrose.com](https://playwindrose.com/)](https://playwindrose.com) for announcements.
+
+---
+
 ## "Windows protected your PC" SmartScreen warning
 
 **What it looks like:** a blue box pops up saying "Microsoft Defender SmartScreen prevented an unrecognized app from starting" with a **Don't run** button front and center.
